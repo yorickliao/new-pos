@@ -412,7 +412,7 @@ export default function ModifierModal({ product, onClose }: Props) {
         return 40;
       }
     
-      return Math.max(0, actualPrice - 20);
+      return Math.max(0, actualPrice - 15);
     }
 
     const minPrice = Math.min(...Object.values(meta.prices));
