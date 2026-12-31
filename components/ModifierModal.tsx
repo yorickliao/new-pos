@@ -45,7 +45,7 @@ const DRINK_META: Record<string, DrinkConfig> = {
   '蔓越莓汁':   { base: 30, baseSize: 'M', sizes: ['S', 'M', 'L'], prices: { S:30, M:35, L:40 }, temps: COLD_ONLY },
   '冷泡茶':     { base: 25, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:25, L:35 },       temps: COLD_ONLY },
   '鮮奶茶':     { base: 40, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:40, L:50 },       temps: COMMON_TEMPS, hasSugar: true },
-  '薏仁牛奶':   { base: 35, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:35, L:45 },       temps: COMMON_TEMPS },
+  '薏仁牛奶':   { base: 40, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:40, L:50 },       temps: COMMON_TEMPS },
   '可可亞牛奶': { base: 40, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:40, L:50 },       temps: COMMON_TEMPS, hasSugar: false },
   '豆奶茶':     { base: 35, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:35, L:45 },       temps: COMMON_TEMPS, hasSugar: true },
   '泰式奶茶':   { base: 40, baseSize: 'M', sizes: ['M', 'L'],      prices: { M:40, L:50 },       temps: COMMON_TEMPS, hasSugar: false },
@@ -61,19 +61,19 @@ const DRINK_META: Record<string, DrinkConfig> = {
 const SET_MEAL_DRINKS: SetMealDrink[] = [
   { id:'tea',        name:'紅茶',       add:0 },
   { id:'green',      name:'無糖紅茶',   add:0 },
-  { id:'milk',       name:'奶茶',       add:5 },
-  { id:'winter',     name:'冬瓜茶',     add:10 },
-  { id:'soy',        name:'豆漿',       add:5 },
-  { id:'soy_ns',     name:'無糖豆漿',   add:5 },
+  { id:'milk',       name:'奶茶',       add:10 },
+  { id:'winter',     name:'冬瓜茶',     add:15 },
+  { id:'soy',        name:'豆漿',       add:10 },
+  { id:'soy_ns',     name:'無糖豆漿',   add:10 },
   { id:'barley',     name:'薏仁漿',     add:10 },
-  { id:'rice',       name:'米漿',       add:5 },
+  { id:'rice',       name:'米漿',       add:10 },
   { id:'orange',     name:'柳橙汁',     add:15 },
   { id:'cranberry',  name:'蔓越莓汁',   add:15 },
-  { id:'fresh',      name:'鮮奶茶',     add:20 },
+  { id:'fresh',      name:'鮮奶茶',     add:25 },
   { id:'barley_milk',name:'薏仁牛奶',   add:25 },
-  { id:'soy_milk',   name:'豆奶茶',     add:15 },
-  { id:'cocoa',      name:'可可亞牛奶', add:20 },
-  { id:'thai',       name:'泰式奶茶',   add:20 },
+  { id:'soy_milk',   name:'豆奶茶',     add:20 },
+  { id:'cocoa',      name:'可可亞牛奶', add:25 },
+  { id:'thai',       name:'泰式奶茶',   add:25 },
   { id:'cold_brew',  name:'冷泡茶',     add:10 },
   { id:'americano',  name:'美式咖啡',   add:20 },
   { id:'latte',      name:'拿鐵咖啡',   add:35 },
@@ -407,6 +407,10 @@ export default function ModifierModal({ product, onClose }: Props) {
     }
     
     if (context === 'set') {
+      // 套餐預設小杯紅茶 / 小杯無糖紅茶免費
+      if ((dName === '紅茶' || dName === '無糖紅茶') && dSize === 'S') {
+        return 0;
+      }
       // 業主特殊規則：套餐換梅子可樂固定加 40
       if (dName === '梅子可樂') {
         return 40;
